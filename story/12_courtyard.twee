@@ -1,0 +1,55 @@
+:: Courtyard
+<<set $location = "中庭">>
+
+<img class="location-icon" src="images/locations/courtyard.png">
+
+中庭里有人匆匆穿过，也有人坐在长椅上聊天。
+
+<<if $time is "night">>
+	夜晚的中庭空无一人，风吹动树叶。
+	[[返回地图->Map]]
+
+<<elseif $energy <= 0>>
+	你已经没有体力继续调查。
+	[[回宿舍休息->Dorm]]
+
+<<else>>
+	* [[在公告栏附近寻找消息->CourtyardSearch]]
+	* [[去校内兼职->CampusJob]]
+
+	<<if $metLin>>
+	* [[寻找林澈->TalkLin]]
+	<</if>>
+
+	* [[离开中庭->Map]]
+<</if>>
+
+:: CourtyardSearch
+<<set $energy -= 1>>
+<<run advanceTime()>>
+
+你在旧公告栏背面发现一张被撕掉一半的活动通知。
+
+<<if not $courtyardNoteSeen>>
+	<<set $courtyardNoteSeen = true>>
+	<<run addClue(2)>>
+	通知提到一个名为“校史研究会”的学生组织，而它的活动地点正是旧校舍。
+	<p><b>获得线索：2</b></p>
+<<else>>
+	<<run addClue(1)>>
+	你从路过学生的谈话中听到：有人曾在夜里看见旧校舍亮灯。
+	<p><b>获得线索：1</b></p>
+<</if>>
+
+[[继续->Courtyard]]
+
+:: CampusJob
+<<set $energy -= 1>>
+<<set $money += 12>>
+<<run advanceTime()>>
+
+你帮社团搬运器材，赚到了一点钱，但也消耗了不少体力。
+
+<p><b>金钱 +12，体力 -1</b></p>
+
+[[继续->Courtyard]]

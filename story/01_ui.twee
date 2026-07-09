@@ -1,0 +1,9 @@
+:: StoryCaption
+<div class="hud">
+	<div><b>第 $day 天｜<<print $time is "morning" ? "早晨" : $time is "afternoon" ? "下午" : "夜晚">></b></div>
+	<div>体力：$energy / $maxEnergy</div>
+	<div>金钱：$money</div>
+	<div>线索：$clue / 8</div>
+	<div>林澈信任：$linTrust</div>
+	<div class="goal">目标：$currentGoal</div>
+</div>

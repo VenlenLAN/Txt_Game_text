@@ -1,0 +1,50 @@
+:: MeetLin
+<<set $metLin = true>>
+<<set $linTrust += 1>>
+
+<img class="character-portrait" src="images/characters/lin_neutral.png">
+
+“你也在找旧校舍的资料？”对方合上书，谨慎地看着你。
+
+她自我介绍为林澈，似乎对校史很熟悉，但不愿立刻透露太多。
+
+<p><b>林澈信任 +1</b></p>
+
+[[继续->Library]]
+
+:: TalkLin
+<<set $energy -= 1>>
+<<run advanceTime()>>
+
+<img class="character-portrait" src="images/characters/lin_happy.png">
+
+林澈坐在中庭角落。你们交换了各自掌握的消息。
+
+<<if $linTrust < 3>>
+	<<set $linTrust += 1>>
+	她仍然有所保留，但愿意提醒你：不要独自进入旧校舍。
+	<p><b>林澈信任 +1</b></p>
+<<else>>
+	她告诉你，旧档案室的入口可能藏在图书馆最里面的书架后。
+	<<set $currentGoal = "前往图书馆，寻找旧档案室入口。">>
+<</if>>
+
+[[继续->Courtyard]]
+
+:: AskLinArchive
+<<set $energy -= 1>>
+<<run advanceTime()>>
+
+<img class="character-portrait" src="images/characters/lin_worried.png">
+
+<<if $linTrust >= 3>>
+	林澈沉默片刻，递给你一张手绘地图。
+	“入口在图书馆西侧书架后。你找到的东西，可能比想象中危险。”
+	<<set $archiveUnlocked = true>>
+	<<set $currentGoal = "在图书馆寻找旧档案室入口。">>
+<<else>>
+	“我现在还不能告诉你。”她避开了你的目光。
+	“先证明你不是为了猎奇而来。”
+<</if>>
+
+[[继续->Library]]

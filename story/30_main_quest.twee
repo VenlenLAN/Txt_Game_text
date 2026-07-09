@@ -1,0 +1,41 @@
+:: FindArchive
+<<set $energy -= 1>>
+<<run advanceTime()>>
+
+你沿着书架寻找，终于发现一块颜色略浅的木板。
+
+板后是一道狭窄楼梯，通往地下。
+
+<<set $archiveFound = true>>
+<<set $currentGoal = "继续收集线索；线索达到 8 后前往旧校舍。">>
+
+[[进入旧档案室->ArchiveRoom]]
+
+:: ArchiveRoom
+昏暗的地下室堆满了未归档的文件。
+
+你找到一份事故当年的名单。名单上有几名学生的名字被涂黑，而校方公开记录中从未出现过他们。
+
+<<run addClue(3)>>
+
+<p><b>获得线索：3</b></p>
+
+<<if $clue >= 8>>
+	你已经掌握足够的信息，可以前往旧校舍。
+<<else>>
+	你还需要更多证据，才能拼出完整真相。
+<</if>>
+
+[[离开地下室->Library]]
+
+:: OldBuilding
+<<set $location = "旧校舍">>
+
+旧校舍被铁链封住，但门缝里仍透出微弱的光。
+
+<<if not $finaleUnlocked>>
+	你目前掌握的证据还不够。贸然进入只会让调查失去方向。
+	[[返回地图->Map]]
+<<else>>
+	[[进入旧校舍->Finale]]
+<</if>>

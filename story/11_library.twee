@@ -1,0 +1,51 @@
+:: Library
+<<set $location = "图书馆">>
+
+<img class="location-icon" src="images/locations/library.png">
+
+图书馆里弥漫着旧书和灰尘的气味。
+
+<<if $time is "night">>
+	管理员正在锁门。今晚不能再查资料了。
+	[[返回地图->Map]]
+
+<<elseif $energy <= 0>>
+	你累得无法集中注意力。
+	[[回宿舍休息->Dorm]]
+
+<<else>>
+	你可以：
+
+	* [[查阅校史资料->LibraryResearch]]
+
+	<<if not $metLin>>
+	* [[向正在整理书架的学生搭话->MeetLin]]
+	<<elseif $linTrust >= 2>>
+	* [[询问林澈关于旧档案室的事->AskLinArchive]]
+	<</if>>
+
+	<<if $archiveUnlocked>>
+	* [[寻找旧档案室入口->FindArchive]]
+	<</if>>
+
+	* [[离开图书馆->Map]]
+<</if>>
+
+:: LibraryResearch
+<<set $energy -= 1>>
+<<run advanceTime()>>
+
+你翻阅近二十年的校报。旧校舍的报道被刻意删减，只留下“设备故障导致封闭”的简短说明。
+
+<<if not $libraryRumorSeen>>
+	<<set $libraryRumorSeen = true>>
+	<<run addClue(2)>>
+	你发现一则边角新闻：事故发生前，有一批学生曾申请查阅地下档案。
+	<p><b>获得线索：2</b></p>
+<<else>>
+	<<run addClue(1)>>
+	你又找到一张模糊的平面图，旧校舍地下层似乎有未标注区域。
+	<p><b>获得线索：1</b></p>
+<</if>>
+
+[[继续->Library]]

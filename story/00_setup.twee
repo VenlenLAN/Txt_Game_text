@@ -1,0 +1,74 @@
+:: StoryTitle
+旧校舍档案
+
+:: StoryData
+{
+"ifid": "A1B2C3D4-E5F6-47A8-9012-ABCDEF123456",
+"format": "SugarCube",
+"format-version": "2.37.3",
+"start": "Start",
+"zoom": 1
+}
+
+:: StoryInit
+<<set $day = 1>>
+<<set $time = "morning">>
+<<set $energy = 5>>
+<<set $maxEnergy = 5>>
+<<set $money = 20>>
+<<set $clue = 0>>
+<<set $linTrust = 0>>
+
+<<set $location = "宿舍">>
+<<set $currentGoal = "调查旧校舍传闻。">>
+
+<<set $metLin = false>>
+<<set $archiveFound = false>>
+<<set $libraryRumorSeen = false>>
+<<set $courtyardNoteSeen = false>>
+<<set $archiveUnlocked = false>>
+<<set $finaleUnlocked = false>>
+<<set $gameOver = false>>
+
+:: StoryJavaScript [script]
+window.advanceTime = function () {
+const v = State.variables;
+
+```
+if (v.time === "morning") {
+	v.time = "afternoon";
+} else if (v.time === "afternoon") {
+	v.time = "night";
+} else {
+	v.time = "morning";
+	v.day += 1;
+	v.energy = v.maxEnergy;
+
+	if (v.day > 7) {
+		Engine.play("DayLimitEnding");
+	}
+}
+```
+
+};
+
+window.canAct = function (cost) {
+return State.variables.energy >= cost;
+};
+
+window.addClue = function (amount) {
+State.variables.clue += amount;
+
+```
+if (State.variables.clue >= 5 && !State.variables.archiveUnlocked) {
+	State.variables.archiveUnlocked = true;
+	State.variables.currentGoal = "前往图书馆，寻找旧档案室入口。";
+}
+
+if (State.variables.clue >= 8) {
+	State.variables.finaleUnlocked = true;
+	State.variables.currentGoal = "前往旧校舍，揭开真相。";
+}
+```
+
+};

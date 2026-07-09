@@ -1,0 +1,29 @@
+:: Dorm
+<<set $location = "宿舍">>
+
+<img class="location-icon" src="images/locations/dorm.png">
+
+宿舍很安静。桌上放着课本、零钱和那张神秘纸条。
+
+<<if $energy < $maxEnergy>>
+	<<link "休息，恢复 2 点体力">>
+		<<set $energy = Math.min($maxEnergy, $energy + 2)>>
+		<<run advanceTime()>>
+		<<goto "Map">>
+	<</link>>
+<<else>>
+	你现在精神充足，不需要休息。
+<</if>>
+
+<br>
+
+<<if $money >= 10>>
+	<<link "购买简单补给（10 金钱，恢复 2 点体力）">>
+		<<set $money -= 10>>
+		<<set $energy = Math.min($maxEnergy, $energy + 2)>>
+		<<goto "Dorm">>
+	<</link>>
+<</if>>
+
+<br>
+[[离开宿舍->Map]]

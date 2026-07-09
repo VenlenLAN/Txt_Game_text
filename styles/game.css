@@ -1,0 +1,71 @@
+body {
+	background: #151515;
+	color: #e8e1d4;
+	font-family: "Noto Serif SC", serif;
+	line-height: 1.8;
+}
+
+#passages {
+	max-width: 860px;
+	margin: 0 auto;
+	padding: 2rem;
+}
+
+a.link-internal {
+	color: #d6b56b;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(214, 181, 107, 0.45);
+}
+
+a.link-internal:hover {
+	color: #fff0bf;
+}
+
+.hud {
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	width: 230px;
+	padding: 12px 14px;
+	background: rgba(25, 25, 25, 0.92);
+	border: 1px solid #5c513d;
+	font-size: 0.85rem;
+	z-index: 10;
+}
+
+.goal {
+	margin-top: 8px;
+	color: #d6b56b;
+}
+
+.location-title {
+	font-size: 1.1rem;
+	color: #d6b56b;
+	margin-bottom: 1rem;
+}
+
+.location-icon {
+	width: 100%;
+	max-width: 640px;
+	max-height: 220px;
+	object-fit: cover;
+	margin: 0 0 1.2rem;
+	image-rendering: pixelated;
+}
+
+.character-portrait {
+	max-width: 240px;
+	max-height: 320px;
+	float: right;
+	margin: 0 0 1rem 1rem;
+	image-rendering: pixelated;
+}
+
+.warning {
+	color: #e88674;
+}
+
+.title-screen {
+	text-align: center;
+	padding-top: 15vh;
+}

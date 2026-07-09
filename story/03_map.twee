@@ -1,0 +1,27 @@
+:: Map
+<<if $gameOver>>
+	[[返回标题->Start]]
+<<else>>
+
+<div class="location-title">当前位置：$location</div>
+
+<<if $time is "night">>
+	夜色已经降临。大多数地点即将关闭。
+<</if>>
+
+你准备去哪里？
+
+* [[宿舍->Dorm]]
+* [[图书馆->Library]]
+* [[中庭->Courtyard]]
+* [[食堂->Cafeteria]]
+
+<<if $archiveUnlocked>>
+* [[旧校舍->OldBuilding]]
+<</if>>
+
+<<if $energy <= 0>>
+<p class="warning">你已经没有体力了，只能回宿舍休息。</p>
+<</if>>
+
+<</if>>
